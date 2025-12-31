@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Flip Project</title>
+    <link rel="stylesheet" href="ghina.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="cards-container">
+
+        <!-- CARD 1 -->
+        <div class="card">
+            <div class="front-page" style="background-image: url('ghinaa.jpeg');">
+                <div class="card-info">
+                    <h2>مطبخ غنى</h2>
+                    <p>بنكهة ولمسة حب</p>
+                </div>
+            </div>
+
+            <div class="back-page">
+                <div class="card-content">
+                    <h3>مطبخ غنى</h3>
+                    <button class="card-button" data-modal="modal-ghina">
+                        Explore More
+                    </button>
+
+                </div>
+
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/ghina._.kitchen?igsh=OWpoZW9semhzYWRq"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/17h8Az1uAt/"><i class="fab fa-facebook"></i></a>
+                    <a href="https://wa.me/96170586662" class="whatsapp-float" target="_blank"><i
+                            class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.tiktok.com/@ghina._.kitchen"><i class="fab fa-tiktok"></i></a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL -->
+
+    <div id="modal-ghina" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>About غنى</h3>
+            <p>
+            من مطبخي لبيتك 🤍
+            <br>
+            مفرزات، معجنات، وكبّة.... بيتية بطعم ما بينتسى
+
+            للمزيد من المعلومات والاستفسار تواصل معنا على مواقع التواصل الاجتماعي
+               <br>
+            <b>GHINA KITCHEN</b>.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- JS -->
+    <script>
+        // Flip card
+        document.querySelectorAll(".card").forEach(card => {
+            card.addEventListener("click", () => {
+                card.classList.toggle("flipped");
+            });
+        });
+
+        // Open modal
+        document.querySelectorAll(".card-button").forEach(btn => {
+            btn.addEventListener("click", e => {
+                e.stopPropagation();
+                const modalId = btn.dataset.modal;
+                document.getElementById(modalId).style.display = "flex";
+            });
+        });
+
+        // Close modal
+        document.querySelectorAll(".close").forEach(closeBtn => {
+            closeBtn.addEventListener("click", () => {
+                closeBtn.closest(".modal").style.display = "none";
+            });
+        });
+
+        // Click outside modal
+        window.addEventListener("click", e => {
+            if (e.target.classList.contains("modal")) {
+                e.target.style.display = "none";
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>
